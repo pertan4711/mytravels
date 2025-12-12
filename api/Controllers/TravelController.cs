@@ -14,7 +14,7 @@ namespace MyTravels.API.AddControllers
     /// Get Travels, specific travel or create a travel
     /// </summary>
     [ApiController]
-    //[Authorize]
+    [Authorize]
     [ApiVersion("0.1")]
     [Route("api/travels")]
     public class TravelController : ControllerBase
@@ -70,7 +70,7 @@ namespace MyTravels.API.AddControllers
                 pageSize = maxTravelsPageSize;
             }
 
-            var (travels, paginationMetadata) = 
+            (IEnumerable<Travel> travels, PaginationMetadata paginationMetadata) = 
                 await _travelsRepository.GetTravelsAsync(includeSubTravels, name, searchQuery, pageNumber, pageSize);
 
             // Header including pagination info
@@ -133,7 +133,7 @@ namespace MyTravels.API.AddControllers
             await _travelsRepository.AddTravelAsync(createTravel);
             await _travelsRepository.SaveChangesAsync();
 
-            var createTravelToReturn = _mapper.Map<TravelDto>(createTravel);
+            TravelDto createTravelToReturn = _mapper.Map<TravelDto>(createTravel);
 
             return CreatedAtRoute(
                 "GetTravel", 

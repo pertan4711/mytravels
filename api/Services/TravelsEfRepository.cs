@@ -28,7 +28,7 @@ namespace MyTravels.API.Services
         // Travels
         // -----------------------------------------------------------------
         public async Task<(IEnumerable<Travel>, PaginationMetadata)> GetTravelsAsync(
-            bool includeSubTravels, 
+            bool includeSubTravels = true, 
             string? name = null, 
             string? searchQuery = null,
             int pageNumber = 1,

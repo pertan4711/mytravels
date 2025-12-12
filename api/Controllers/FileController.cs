@@ -11,7 +11,7 @@ namespace MyTravels.API.Controllers
     /// Return a file. The route is set in header of class.
     /// </summary>
     [ApiController]
-    //[Authorize]
+    [Authorize]
     [ApiVersion("0.1")]
     [Route("api/file")]
     public class FileController : ControllerBase

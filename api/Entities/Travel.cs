@@ -46,23 +46,14 @@ namespace MyTravels.API.Entities
 
         private DateTime? GetStartFromSubTravels()
         {
-            if (SubTravels != null)
+            if (SubTravels == null || SubTravels.Count == 0)
             {
-                DateTime? first = null;
-                foreach (var travel in SubTravels)
-                {
-                    if (first == null)
-                    {
-                        first = travel.Start;
-                    }
-                    if (travel.Start < first)
-                    {
-                        first = travel.Start;
-                    }
-                }
-                return first;
+                return null;
             }
-            return null;
+
+            return SubTravels
+                .Where(travel => travel.Start.HasValue)
+                .Min(travel => travel.Start);
         }
 
         public DateTime? End 
