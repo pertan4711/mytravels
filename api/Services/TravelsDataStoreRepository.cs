@@ -100,5 +100,10 @@ namespace MyTravels.API.Services
         {
             throw new NotImplementedException();
         }
+
+        public Task UpdateTravelAsync(int travelId, Travel updateTravel)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

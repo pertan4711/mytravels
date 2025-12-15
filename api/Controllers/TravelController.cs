@@ -1,6 +1,7 @@
 using Asp.Versioning;
 using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.JsonPatch;
 using Microsoft.AspNetCore.Mvc;
 using MyTravels.API.Entities;
 using MyTravels.API.Models;
@@ -14,7 +15,7 @@ namespace MyTravels.API.AddControllers
     /// Get Travels, specific travel or create a travel
     /// </summary>
     [ApiController]
-    [Authorize]
+    //[Authorize]
     [ApiVersion("0.1")]
     [Route("api/travels")]
     public class TravelController : ControllerBase
@@ -70,13 +71,13 @@ namespace MyTravels.API.AddControllers
                 pageSize = maxTravelsPageSize;
             }
 
-            (IEnumerable<Travel> travels, PaginationMetadata paginationMetadata) = 
+            (IEnumerable<Travel> travels, PaginationMetadata paginationMetadata) =
                 await _travelsRepository.GetTravelsAsync(includeSubTravels, name, searchQuery, pageNumber, pageSize);
 
             // Header including pagination info
             Response.Headers.Append("Access-Control-Allow-Origin", "*");
             Response.Headers.Append("X-Pagination", JsonSerializer.Serialize(paginationMetadata));
-            
+
             if (includeSubTravels)
             {
                 return Ok(_mapper.Map<IEnumerable<TravelDto>>(travels));
@@ -124,7 +125,7 @@ namespace MyTravels.API.AddControllers
         /// <param name="travel">TravelForCreationDto specifying a new travel</param>
         /// <returns>Call to get the newly created travel</returns>
         [HttpPost]
-        public async Task<ActionResult<TravelDto>> CreateTravel(TravelForCreationDto travel)
+        public async Task<ActionResult<TravelDto>> CreateTravel(TravelForUpdateDto travel)
         {
             var createTravel = _mapper.Map<Travel>(travel);
 
@@ -142,6 +143,54 @@ namespace MyTravels.API.AddControllers
                     createTravelToReturn.Id,
                 },
                 createTravelToReturn);
+        }
+
+
+        [HttpPut("{id}")]
+        public async Task<ActionResult<TravelDto>> UpdateTravel(int id, TravelForUpdateDto travel)
+        {
+            var updateTravel = _mapper.Map<Travel>(travel);
+
+            Response.Headers.Append("Access-Control-Allow-Origin", "*");
+
+            await _travelsRepository.UpdateTravelAsync(id, updateTravel);
+            await _travelsRepository.SaveChangesAsync();
+
+            TravelDto createTravelToReturn = _mapper.Map<TravelDto>(updateTravel);
+
+            return CreatedAtRoute(
+                "GetTravel",
+                new
+                {
+                    createTravelToReturn.Id,
+                },
+                createTravelToReturn);
+        }
+
+
+        [HttpPatch("{id}")]
+        public async Task<ActionResult<TravelDto>> PatchTravel(int id, JsonPatchDocument<TravelForUpdateDto> patchDoc)
+        {
+            var travel = await _travelsRepository.GetTravelAsync(id, false);
+            if (travel == null)
+            {
+                return NotFound();
+            }
+
+            var travelToPatch = _mapper.Map<TravelForUpdateDto>(travel);
+            patchDoc.ApplyTo(travelToPatch, ModelState);
+
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            _mapper.Map(travelToPatch, travel);
+            await _travelsRepository.SaveChangesAsync();
+
+            var travelToReturn = new TravelDto();
+            _mapper.Map(travel, travelToReturn);
+            return Ok(travelToReturn);
         }
 
 

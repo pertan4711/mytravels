@@ -15,7 +15,7 @@ namespace MyTravels.API.Profiles
         { 
             CreateMap<Entities.Media, MediaDto>();
             CreateMap<Entities.Media, MediaForUpdateDto>();
-            CreateMap<MediaForCreationDto, Entities.Media>();
+            //CreateMap<MediaForCreationDto, Entities.Media>();
             CreateMap<MediaForUpdateDto, Entities.Media>();
         }
     }

@@ -180,7 +180,7 @@ namespace MyTravels.API.Controllers
         /// <param name="media">Media for creation Data Transfer Object (MediaForCreationDto)</param>
         /// <returns>API call to access newly created instance</returns>
         [HttpPost("travels/{travelId}/media")]
-        public async Task<ActionResult<MediaDto>> CreateMediaWithTravel(int travelId, MediaForCreationDto media)
+        public async Task<ActionResult<MediaDto>> CreateMediaWithTravel(int travelId, MediaForUpdateDto media)
         {
             if (!await _travelsRepository.TravelExistsAsync(travelId))
             {
@@ -209,7 +209,7 @@ namespace MyTravels.API.Controllers
         /// <param name="media">Media for creation Data Transfer Object (MediaForCreationDto)</param>
         /// <returns>API call to access newly created instance</returns>
         [HttpPost("media")]
-        public async Task<ActionResult<MediaDto>> CreateMedia(MediaForCreationDto media)
+        public async Task<ActionResult<MediaDto>> CreateMedia(MediaForUpdateDto media)
         {
             var finalMedia = _mapper.Map<Media>(media);
 

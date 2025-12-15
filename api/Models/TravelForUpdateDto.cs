@@ -2,7 +2,7 @@
 
 namespace MyTravels.API.Models
 {
-    public class TravelForCreationDto
+    public class TravelForUpdateDto
     {
         [Required]
         [MaxLength(50)]

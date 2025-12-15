@@ -105,9 +105,19 @@ namespace MyTravels.API.Services
             return Task.CompletedTask;
         }
 
+        public Task UpdateTravelAsync(int id, Travel updateTravel)
+        {
+            _context.Travels.Update(updateTravel);
+            return Task.CompletedTask;
+        }
+
         public void DeleteTravel(int travelId)
         {
-            throw new NotImplementedException();
+            var travel = _context.Travels.Find(travelId);
+            if (travel != null)
+            {
+                _context.Travels.Remove(travel);
+            }
         }
 
 

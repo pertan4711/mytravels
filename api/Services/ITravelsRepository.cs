@@ -49,6 +49,8 @@ namespace MyTravels.API.Services
         /// <returns>Nothing</returns>
         Task AddTravelAsync(Travel travel);
 
+        Task UpdateTravelAsync(int travelId, Travel updateTravel);
+
         /// <summary>
         /// Delete travel from repository
         /// </summary>

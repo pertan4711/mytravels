@@ -15,7 +15,7 @@ namespace MyTravels.API.Profiles
         { 
             CreateMap<Entities.Travel, TravelDto>();
             CreateMap<Entities.Travel, TravelWithoutSubTravelsDto>();
-            CreateMap<TravelForCreationDto, Entities.Travel>();
+            CreateMap<TravelForUpdateDto, Entities.Travel>();
         }
     }
 }

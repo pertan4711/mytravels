@@ -216,3 +216,4 @@ Spel/Tetris/web-typescript/package-lock.json
 # Custom files
 /api/logs
 *.db*
+api/MyTravels.API.xml
